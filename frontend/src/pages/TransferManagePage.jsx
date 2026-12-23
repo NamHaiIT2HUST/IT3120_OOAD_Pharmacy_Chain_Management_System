@@ -104,7 +104,7 @@ export default function TransferManagePage({ onNotify }) {
                 <div className="flex flex-wrap items-center gap-2">
                   {t.trang_thai === 'CHO_DUYET' && (
                     <>
-                      <button onClick={() => approve(t.id, 'DA_DUYET')} className="btn-primary py-1.5 text-xs">
+                      <button onClick={() => approve(t.id, 'DUYET')} className="btn-primary py-1.5 text-xs">
                         <CheckCircle2 className="w-3.5 h-3.5" /> Phê duyệt
                       </button>
                       <button onClick={() => approve(t.id, 'TU_CHOI')} className="btn-danger py-1.5 text-xs">

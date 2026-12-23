@@ -107,7 +107,7 @@ export default function ProcurementPage({ user, onNotify }) {
                 </div>
                 {po.trang_thai === 'CHO_DUYET' && (
                   <div className="mt-2.5 flex items-center gap-2">
-                    <button onClick={() => decidePo(po.id, 'DA_DUYET')} className="btn-primary py-1 text-xs">
+                    <button onClick={() => decidePo(po.id, 'DUYET')} className="btn-primary py-1 text-xs">
                       <CheckCircle className="w-3.5 h-3.5" /> Phê duyệt PO
                     </button>
                     <button onClick={() => decidePo(po.id, 'TU_CHOI')} className="btn-danger py-1 text-xs">

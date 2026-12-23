@@ -613,7 +613,7 @@ def approve_po(po_id: int, req: ApproveReq, user=Depends(require_perm("PO_APPROV
         if not (req.ly_do_tu_choi and req.ly_do_tu_choi.strip()):
             api_error(400, "ERR_VALIDATION", "Bắt buộc nhập lý do khi từ chối đơn đặt hàng (BR14).")
         po.trang_thai = "TU_CHOI"; po.ly_do_tu_choi = req.ly_do_tu_choi
-    elif req.quyet_dinh == "DUYET":
+    elif req.quyet_dinh in ("DUYET", "DA_DUYET"):
         po.trang_thai = "DA_DUYET"
     else:
         api_error(400, "ERR_VALIDATION", "Quyết định phải là DUYET hoặc TU_CHOI.")
