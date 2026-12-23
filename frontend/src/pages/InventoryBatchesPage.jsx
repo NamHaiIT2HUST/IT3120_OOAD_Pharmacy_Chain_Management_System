@@ -31,8 +31,8 @@ export default function InventoryBatchesPage({ onNotify }) {
       <div className="card p-4">
         <div className="flex flex-wrap items-center gap-3 mb-4">
           <div className="relative flex-1 min-w-[220px]">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
-            <input className="input pl-9 text-xs" placeholder="Tìm theo tên thuốc hoặc số lô..." value={q} onChange={e => setQ(e.target.value)} />
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input className="input pl-10 text-xs" placeholder="Tìm theo tên thuốc hoặc số lô..." value={q} onChange={e => setQ(e.target.value)} />
           </div>
           <div className="flex items-center gap-2">
             <Filter className="w-4 h-4 text-slate-400" />
@@ -40,7 +40,7 @@ export default function InventoryBatchesPage({ onNotify }) {
               <option value="">Tất cả kho chuỗi</option>
               <option value="1">Kho Tổng Hà Nội</option>
               <option value="2">Kho CN Cầu Giấy</option>
-              <option value="3">Kho CN Đống Đa</option>
+              <option value="3">Kho CN Hai Bà Trưng</option>
             </select>
             <select className="input w-44 text-xs" value={maxDays} onChange={e => setMaxDays(e.target.value)}>
               <option value="">Mọi hạn sử dụng</option>

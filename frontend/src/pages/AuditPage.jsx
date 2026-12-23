@@ -59,7 +59,7 @@ export default function AuditPage({ onNotify }) {
         <select className="input w-48 text-xs" value={khoId} onChange={e => setKhoId(Number(e.target.value))}>
           <option value={1}>Kho Tổng Hà Nội</option>
           <option value={2}>Kho CN Cầu Giấy</option>
-          <option value={3}>Kho CN Đống Đa</option>
+          <option value={3}>Kho CN Hai Bà Trưng</option>
         </select>
       </div>
 

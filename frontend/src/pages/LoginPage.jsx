@@ -63,15 +63,15 @@ export default function LoginPage({ onLogin }) {
             <div>
               <label className="block text-xs font-semibold text-slate-600 mb-1">Tên đăng nhập</label>
               <div className="relative">
-                <User className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
-                <input className="input pl-9" value={username} onChange={e => setUsername(e.target.value)} required />
+                <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input className="input pl-10" value={username} onChange={e => setUsername(e.target.value)} required />
               </div>
             </div>
             <div>
               <label className="block text-xs font-semibold text-slate-600 mb-1">Mật khẩu</label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
-                <input type="password" className="input pl-9" value={password} onChange={e => setPassword(e.target.value)} required />
+                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input type="password" className="input pl-10" value={password} onChange={e => setPassword(e.target.value)} required />
               </div>
             </div>
             {error && (
@@ -89,14 +89,19 @@ export default function LoginPage({ onLogin }) {
               Đăng nhập nhanh theo vai trò (Mật khẩu: 123456)
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {DEMO_ACCOUNTS.map(acc => (
+              {DEMO_ACCOUNTS.map((acc, idx) => (
                 <button
                   key={acc.u}
                   type="button"
                   onClick={() => { setUsername(acc.u); setPassword('123456'); submit(null, acc.u, '123456') }}
-                  className="text-left p-2.5 rounded-lg border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/50 transition"
+                  className={`text-left p-2.5 rounded-lg border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/60 transition ${
+                    idx === DEMO_ACCOUNTS.length - 1 ? 'sm:col-span-2' : ''
+                  }`}
                 >
-                  <div className="text-xs font-bold text-slate-800">{acc.label}</div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-slate-800">{acc.label}</span>
+                    <span className="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">@{acc.u}</span>
+                  </div>
                   <div className="text-[11px] text-slate-500 mt-0.5">{acc.desc}</div>
                 </button>
               ))}

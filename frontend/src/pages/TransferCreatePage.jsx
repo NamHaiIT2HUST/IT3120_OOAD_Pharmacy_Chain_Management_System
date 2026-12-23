@@ -72,7 +72,7 @@ export default function TransferCreatePage({ onNotify, onCreated }) {
               <select className="input text-xs" value={khoNguon} onChange={e => setKhoNguon(Number(e.target.value))}>
                 <option value={1}>Kho Tổng Hà Nội</option>
                 <option value={2}>Kho CN Cầu Giấy</option>
-                <option value={3}>Kho CN Đống Đa</option>
+                <option value={3}>Kho CN Hai Bà Trưng</option>
               </select>
             </div>
             <div>
@@ -80,7 +80,7 @@ export default function TransferCreatePage({ onNotify, onCreated }) {
               <select className="input text-xs" value={khoDich} onChange={e => setKhoDich(Number(e.target.value))}>
                 <option value={1}>Kho Tổng Hà Nội</option>
                 <option value={2}>Kho CN Cầu Giấy</option>
-                <option value={3}>Kho CN Đống Đa</option>
+                <option value={3}>Kho CN Hai Bà Trưng</option>
               </select>
             </div>
           </div>

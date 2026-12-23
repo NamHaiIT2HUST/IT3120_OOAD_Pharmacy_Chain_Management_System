@@ -159,7 +159,7 @@ export default function ProcurementPage({ user, onNotify }) {
                 <select className="input text-xs" value={form.kho_id} onChange={e => setForm({ ...form, kho_id: Number(e.target.value) })}>
                   <option value={1}>Kho Tổng Hà Nội</option>
                   <option value={2}>Kho CN Cầu Giấy</option>
-                  <option value={3}>Kho CN Đống Đa</option>
+                  <option value={3}>Kho CN Hai Bà Trưng</option>
                 </select>
               </div>
             </div>
