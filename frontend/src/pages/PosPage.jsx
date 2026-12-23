@@ -10,13 +10,15 @@ export default function PosPage({ user, onNotify }) {
   const [customerPhone, setCustomerPhone] = useState('0987654321')
   const [customer, setCustomer] = useState(null)
   const [allergyAlerts, setAllergyAlerts] = useState([])
+  const [confirmAllergy, setConfirmAllergy] = useState(false)
   const [fefoPreview, setFefoPreview] = useState(null)
+  const [fefoError, setFefoError] = useState('')
   const [usePoints, setUsePoints] = useState(0)
   const [payMethod, setPayMethod] = useState('TIEN_MAT')
   const [rxForm, setRxForm] = useState({
     ma_don_thuoc: 'RX-BVBM-2026-091',
     ten_bac_si: 'BS. Nguyễn Minh Tuấn',
-    co_so_y_te: 'Bệnh viện Bạch Mai',
+    co_so_kham: 'Bệnh viện Bạch Mai',
     ngay_ke: new Date().toISOString().slice(0, 10),
     chan_doan: 'Viêm họng cấp nhiễm khuẩn',
   })
@@ -32,7 +34,7 @@ export default function PosPage({ user, onNotify }) {
         api('/api/v1/pos/shifts/current'),
       ])
       setDrugs(dList)
-      setShift(sh.open ? sh : null)
+      setShift(sh.shift || null)
     } catch (e) {
       onNotify(e.message, 'error')
     }
@@ -53,7 +55,7 @@ export default function PosPage({ user, onNotify }) {
   useEffect(() => { lookupCustomer('0987654321') }, [])
 
   useEffect(() => {
-    if (!cart.length) { setFefoPreview(null); setAllergyAlerts([]); return }
+    if (!cart.length) { setFefoPreview(null); setAllergyAlerts([]); setFefoError(''); setConfirmAllergy(false); return }
     const timer = setTimeout(async () => {
       try {
         const res = await api('/api/v1/pos/fefo-preview', {
@@ -61,13 +63,16 @@ export default function PosPage({ user, onNotify }) {
           body: {
             kho_id: khoId,
             khach_hang_id: customer?.id || null,
-            items: cart.map(c => ({ thuoc_id: c.thuoc_id, don_vi_tinh: c.don_vi_tinh, so_luong: Number(c.so_luong) })),
+            items: cart.map(c => ({ thuoc_id: c.thuoc_id, don_vi_ban: c.don_vi_tinh, so_luong_ban: Number(c.so_luong) })),
           },
         })
         setFefoPreview(res)
+        setFefoError('')
         setAllergyAlerts(res.canh_bao_di_ung || [])
-      } catch {
+        if (!(res.canh_bao_di_ung || []).length) setConfirmAllergy(false)
+      } catch (e) {
         setFefoPreview(null)
+        setFefoError(e.message)
       }
     }, 150)
     return () => clearTimeout(timer)
@@ -114,7 +119,7 @@ export default function PosPage({ user, onNotify }) {
   async function openShift() {
     try {
       const res = await api('/api/v1/pos/shifts/open', { method: 'POST', body: { tien_dau_ca: 2000000 } })
-      setShift({ open: true, id: res.id, tien_dau_ca: 2000000 })
+      setShift({ id: res.ca_id || res.id, ma_ca: res.ma_ca, tien_dau_ca: 2000000 })
       onNotify('Đã mở ca làm việc mới thành công.', 'ok')
     } catch (e) { onNotify(e.message, 'error') }
   }
@@ -128,15 +133,17 @@ export default function PosPage({ user, onNotify }) {
         body: {
           kho_id: khoId,
           khach_hang_id: customer?.id || null,
-          phuong_thuc: payMethod,
+          phuong_thuc_thanh_toan: payMethod,
           diem_su_dung: Number(usePoints || 0),
+          xac_nhan_di_ung: confirmAllergy,
           don_thuoc_rx: hasRx ? rxForm : null,
-          items: cart.map(c => ({ thuoc_id: c.thuoc_id, don_vi_tinh: c.don_vi_tinh, so_luong: Number(c.so_luong) })),
+          items: cart.map(c => ({ thuoc_id: c.thuoc_id, don_vi_ban: c.don_vi_tinh, so_luong_ban: Number(c.so_luong) })),
         },
       })
       setLastInvoice(res)
       setCart([])
       setUsePoints(0)
+      setConfirmAllergy(false)
       loadInitial()
       if (customerPhone) lookupCustomer(customerPhone)
       onNotify(`Thanh toán thành công hóa đơn ${res.ma_hd} — Tổng: ${fmtVND(res.tong_tien)}`, 'ok')
@@ -168,13 +175,17 @@ export default function PosPage({ user, onNotify }) {
       {allergyAlerts.length > 0 && (
         <div className="rounded-xl bg-rose-600 text-white p-3.5 shadow-md flex items-start gap-3">
           <ShieldAlert className="w-6 h-6 shrink-0 mt-0.5" />
-          <div className="text-sm">
+          <div className="text-sm flex-1">
             <div className="font-bold uppercase tracking-wide">Cảnh báo Dị ứng Hoạt chất!</div>
             {allergyAlerts.map((a, i) => (
               <div key={i} className="text-rose-100 mt-0.5">
-                • {typeof a === 'string' ? a : `Thuốc ${a.ten_thuoc || a.thuoc} (hoạt chất ${a.hoat_chat}) xung đột với tiền sử dị ứng "${a.ghi_chu_di_ung || a.di_ung}" của khách hàng ${customer?.ho_ten}!`}
+                • {typeof a === 'string' ? a : `Thuốc ${a.ten_thuoc || a.thuoc} (hoạt chất ${a.hoat_chat}) xung đột với tiền sử dị ứng "${a.hoat_chat_xung_dot || a.ghi_chu_di_ung || a.di_ung}" của khách hàng ${customer?.ho_ten}!`}
               </div>
             ))}
+            <label className="mt-2 inline-flex items-center gap-2 text-xs font-semibold text-white bg-rose-700/80 px-2.5 py-1 rounded cursor-pointer">
+              <input type="checkbox" checked={confirmAllergy} onChange={e => setConfirmAllergy(e.target.checked)} className="rounded accent-white" />
+              Dược sĩ đã tư vấn và xác nhận vẫn xuất thuốc
+            </label>
           </div>
         </div>
       )}
@@ -314,6 +325,11 @@ export default function PosPage({ user, onNotify }) {
                     </div>
                   )
                 })}
+                {fefoError && (
+                  <div className="rounded-lg bg-rose-50 border border-rose-200 px-3 py-2 text-xs text-rose-700 font-medium">
+                    {fefoError}
+                  </div>
+                )}
               </div>
             )}
 
@@ -322,10 +338,11 @@ export default function PosPage({ user, onNotify }) {
                 <div className="text-xs font-bold text-amber-900 flex items-center gap-1.5 mb-2">
                   <FileText className="w-4 h-4" /> Thông tin Đơn thuốc Bác sĩ (Bắt buộc cho thuốc kê đơn Rx)
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <input className="input py-1.5 text-xs" placeholder="Mã đơn thuốc *" value={rxForm.ma_don_thuoc} onChange={e => setRxForm({ ...rxForm, ma_don_thuoc: e.target.value })} />
                   <input className="input py-1.5 text-xs" placeholder="Tên bác sĩ *" value={rxForm.ten_bac_si} onChange={e => setRxForm({ ...rxForm, ten_bac_si: e.target.value })} />
-                  <input className="input py-1.5 text-xs" placeholder="Cơ sở y tế *" value={rxForm.co_so_y_te} onChange={e => setRxForm({ ...rxForm, co_so_y_te: e.target.value })} />
+                  <input className="input py-1.5 text-xs" placeholder="Cơ sở khám *" value={rxForm.co_so_kham} onChange={e => setRxForm({ ...rxForm, co_so_kham: e.target.value })} />
+                  <input className="input py-1.5 text-xs" placeholder="Chẩn đoán *" value={rxForm.chan_doan} onChange={e => setRxForm({ ...rxForm, chan_doan: e.target.value })} />
                 </div>
               </div>
             )}
