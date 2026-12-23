@@ -46,7 +46,7 @@ export default function AdminRbacPage({ onNotify }) {
         method: 'PUT',
         body: { permission_codes: Array.from(checkedPerms) },
       })
-      onNotify('Đã lưu ma trận phân quyền RBAC thành công (UC403).', 'ok')
+      onNotify('Đã lưu ma trận phân quyền RBAC thành công.', 'ok')
       load()
     } catch (e) { onNotify(e.message, 'error') }
   }
@@ -64,15 +64,15 @@ export default function AdminRbacPage({ onNotify }) {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-xl font-bold text-slate-900">Quản trị Tài khoản & Phân quyền RBAC (UC402–UC403 / UI402–UI403)</h1>
-        <p className="text-xs text-slate-500">Quản lý tài khoản nhân viên toàn chuỗi, bảo vệ quản trị viên cuối cùng (BR23) và cấu hình ma trận Quyền × Vai trò.</p>
+        <h1 className="text-xl font-bold text-slate-900">Quản trị Tài khoản & Phân quyền RBAC</h1>
+        <p className="text-xs text-slate-500">Quản lý tài khoản nhân viên toàn chuỗi, bảo vệ quản trị viên cuối cùng và cấu hình ma trận Quyền × Vai trò.</p>
       </div>
 
       <div className="grid grid-cols-12 gap-4">
         {/* Left: Users Table */}
         <div className="col-span-12 lg:col-span-6 card p-4">
           <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2 mb-3">
-            <Users className="w-4 h-4 text-emerald-600" /> Danh sách Tài khoản Nhân viên (UC402)
+            <Users className="w-4 h-4 text-emerald-600" /> Danh sách Tài khoản Nhân viên
           </h2>
           <table className="w-full text-xs text-left">
             <thead>
@@ -108,7 +108,7 @@ export default function AdminRbacPage({ onNotify }) {
         <div className="col-span-12 lg:col-span-6 card p-4">
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <Shield className="w-4 h-4 text-emerald-600" /> Ma trận Phân quyền RBAC (UC403)
+              <Shield className="w-4 h-4 text-emerald-600" /> Ma trận Phân quyền RBAC
             </h2>
             <button onClick={savePerms} className="btn-primary py-1.5 text-xs">
               <Save className="w-3.5 h-3.5" /> Lưu cấu hình quyền

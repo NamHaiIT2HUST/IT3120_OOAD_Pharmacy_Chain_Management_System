@@ -24,7 +24,7 @@ export default function InventoryBatchesPage({ onNotify }) {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-xl font-bold text-slate-900">Tra cứu Tồn kho theo Lô & Hạn sử dụng (UC301 / UI301)</h1>
+        <h1 className="text-xl font-bold text-slate-900">Tra cứu Tồn kho theo Lô & Hạn sử dụng</h1>
         <p className="text-xs text-slate-500">Theo dõi chi tiết Thực tế, Giữ chỗ (Reserve điều chuyển) và Tồn khả dụng theo từng lô trên toàn chuỗi.</p>
       </div>
 

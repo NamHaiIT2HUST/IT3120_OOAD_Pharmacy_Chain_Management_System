@@ -47,7 +47,7 @@ export default function TransferCreatePage({ onNotify, onCreated }) {
           lines: lines.map(l => ({ lo_id: l.lo_id, so_luong_yeu_cau: l.so_luong_yeu_cau })),
         },
       })
-      onNotify(`Đã lập phiếu điều chuyển ${res.ma_phieu} & giữ chỗ tồn kho nguồn thành công (BR17).`, 'ok')
+      onNotify(`Đã lập phiếu điều chuyển ${res.ma_phieu} và giữ chỗ tồn kho nguồn thành công.`, 'ok')
       setLines([])
       loadBatches()
       if (onCreated) onCreated()
@@ -57,8 +57,8 @@ export default function TransferCreatePage({ onNotify, onCreated }) {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-xl font-bold text-slate-900">Lập phiếu Điều chuyển nội bộ (UC303 / UI303)</h1>
-        <p className="text-xs text-slate-500">Ngay khi gửi duyệt, hệ thống tự động giữ chỗ (Reserve) tồn kho nguồn để tránh xung đột bán hàng (BR17).</p>
+        <h1 className="text-xl font-bold text-slate-900">Lập phiếu Điều chuyển nội bộ</h1>
+        <p className="text-xs text-slate-500">Ngay khi gửi duyệt, hệ thống tự động giữ chỗ tồn kho nguồn để tránh xung đột bán hàng.</p>
       </div>
 
       <div className="grid grid-cols-12 gap-4">

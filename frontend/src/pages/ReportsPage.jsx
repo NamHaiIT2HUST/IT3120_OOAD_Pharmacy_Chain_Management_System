@@ -30,7 +30,7 @@ export default function ReportsPage({ onNotify }) {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-xl font-bold text-slate-900">Báo cáo Doanh thu, Lãi gộp, Cảnh báo HSD & Nhật ký Hệ thống (UC404–UC405)</h1>
+        <h1 className="text-xl font-bold text-slate-900">Báo cáo Doanh thu, Lãi gộp, Cảnh báo HSD & Nhật ký Hệ thống</h1>
         <p className="text-xs text-slate-500">Tổng hợp doanh thu, giá vốn theo lô FEFO, biên lợi nhuận gộp toàn chuỗi và cảnh báo lô cận hạn 30/60/90 ngày.</p>
       </div>
 
@@ -68,7 +68,7 @@ export default function ReportsPage({ onNotify }) {
       <div className="grid grid-cols-12 gap-4">
         <div className="col-span-12 lg:col-span-7 space-y-4">
           <div className="card p-4">
-            <h2 className="text-sm font-bold text-slate-900 mb-3">Hiệu quả kinh doanh theo Chi nhánh (UC404)</h2>
+            <h2 className="text-sm font-bold text-slate-900 mb-3">Hiệu quả kinh doanh theo Chi nhánh</h2>
             <table className="w-full text-xs text-left">
               <thead>
                 <tr className="bg-slate-100 text-slate-600 uppercase text-[11px]">
@@ -96,7 +96,7 @@ export default function ReportsPage({ onNotify }) {
           <div className="card p-4">
             <div className="flex items-center justify-between mb-3">
               <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4 text-amber-500" /> Cảnh báo Hạn sử dụng (UC405)
+                <AlertTriangle className="w-4 h-4 text-amber-500" /> Cảnh báo Hạn sử dụng
               </h2>
               <div className="flex items-center gap-1">
                 {[30, 60, 90].map(d => (
@@ -139,7 +139,7 @@ export default function ReportsPage({ onNotify }) {
 
         <div className="col-span-12 lg:col-span-5 card p-4">
           <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2 mb-3">
-            <Activity className="w-4 h-4 text-emerald-600" /> Nhật ký Truy vết — Audit Log (BR22)
+            <Activity className="w-4 h-4 text-emerald-600" /> Nhật ký Truy vết — Audit Log
           </h2>
           <div className="space-y-2 max-h-[460px] overflow-y-auto pr-1">
             {logs.map(lg => (

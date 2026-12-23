@@ -34,7 +34,7 @@ export default function TransferManagePage({ onNotify }) {
   async function dispatch(id) {
     try {
       await api(`/api/v1/inventory/transfers/${id}/dispatch`, { method: 'PATCH' })
-      onNotify(`Đã xác nhận XUẤT kho nguồn cho phiếu #${id} (Đầu 1 — BR18).`, 'ok')
+      onNotify(`Đã xác nhận xuất kho nguồn cho phiếu #${id}.`, 'ok')
       load()
     } catch (e) { onNotify(e.message, 'error') }
   }
@@ -52,7 +52,7 @@ export default function TransferManagePage({ onNotify }) {
           bien_ban_doi_soat: mismatch ? 'Vỡ 2 đơn vị trong quá trình vận chuyển — đã lập biên bản đối soát' : null,
         },
       })
-      onNotify(`Đã xác nhận NHẬN hàng tại kho đích cho ${t.ma_phieu} (Đầu 2 — BR18).`, 'ok')
+      onNotify(`Đã xác nhận nhận hàng tại kho đích cho phiếu ${t.ma_phieu}.`, 'ok')
       load()
     } catch (e) { onNotify(e.message, 'error') }
   }
@@ -78,8 +78,8 @@ export default function TransferManagePage({ onNotify }) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-xl font-bold text-slate-900">Duyệt, Xác nhận Điều chuyển 2 đầu & Tiêu hủy (UC304–UC305)</h1>
-          <p className="text-xs text-slate-500">Quy trình 4 bước: Chờ duyệt → Đã duyệt → Xuất kho nguồn → Nhận kho đích (đối soát lệch nếu có — BR18).</p>
+          <h1 className="text-xl font-bold text-slate-900">Duyệt, Xác nhận Điều chuyển 2 đầu & Tiêu hủy</h1>
+          <p className="text-xs text-slate-500">Quy trình 4 bước: Chờ duyệt → Đã duyệt → Xuất kho nguồn → Nhận kho đích (kèm đối soát nếu lệch).</p>
         </div>
         <div className="flex items-center gap-1 bg-slate-200/70 p-1 rounded-lg">
           <button onClick={() => setTab('transfers')} className={`px-3 py-1.5 rounded-md text-xs font-semibold ${tab === 'transfers' ? 'bg-white text-emerald-700 shadow-sm' : 'text-slate-600'}`}>
@@ -169,7 +169,7 @@ export default function TransferManagePage({ onNotify }) {
       ) : (
         <div className="card p-4 space-y-3">
           <div className="text-sm font-bold text-slate-900 flex items-center gap-2">
-            <Flame className="w-4 h-4 text-rose-600" /> Phiếu Tiêu hủy thuốc hết hạn / hư hỏng (UC305 / BR19)
+            <Flame className="w-4 h-4 text-rose-600" /> Phiếu Tiêu hủy thuốc hết hạn / hư hỏng
           </div>
           {disposals.length === 0 ? (
             <div className="text-xs text-slate-400">Chưa có phiếu tiêu hủy nào.</div>

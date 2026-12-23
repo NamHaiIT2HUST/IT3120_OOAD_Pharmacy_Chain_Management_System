@@ -115,7 +115,7 @@ export default function PosPage({ user, onNotify }) {
     try {
       const res = await api('/api/v1/pos/shifts/open', { method: 'POST', body: { tien_dau_ca: 2000000 } })
       setShift({ open: true, id: res.id, tien_dau_ca: 2000000 })
-      onNotify('Đã mở ca làm việc mới thành công (UC103).', 'ok')
+      onNotify('Đã mở ca làm việc mới thành công.', 'ok')
     } catch (e) { onNotify(e.message, 'error') }
   }
 
@@ -151,8 +151,8 @@ export default function PosPage({ user, onNotify }) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-slate-900">Bán hàng tại quầy — POS FEFO & Kê đơn Rx (UC101–UC105)</h1>
-          <p className="text-xs text-slate-500">Tự động chọn lô HSD gần nhất (BR04), chặn lô hết hạn/cách ly (BR03), cảnh báo dị ứng hoạt chất (BR08).</p>
+          <h1 className="text-xl font-bold text-slate-900">Bán hàng tại quầy — POS FEFO & Kê đơn Rx</h1>
+          <p className="text-xs text-slate-500">Tự động chọn lô hạn dùng gần nhất (FEFO), chặn lô hết hạn/cách ly và cảnh báo dị ứng hoạt chất.</p>
         </div>
         <div className="flex items-center gap-2">
           {shift ? (
@@ -160,7 +160,7 @@ export default function PosPage({ user, onNotify }) {
               <Clock className="w-4 h-4" /> Ca #{shift.id} đang mở • Tiền đầu ca: {fmtVND(shift.tien_dau_ca)}
             </div>
           ) : (
-            <button onClick={openShift} className="btn-primary text-xs">Mở ca bán hàng (UC103)</button>
+            <button onClick={openShift} className="btn-primary text-xs">Mở ca bán hàng</button>
           )}
         </div>
       </div>
@@ -169,7 +169,7 @@ export default function PosPage({ user, onNotify }) {
         <div className="rounded-xl bg-rose-600 text-white p-3.5 shadow-md flex items-start gap-3">
           <ShieldAlert className="w-6 h-6 shrink-0 mt-0.5" />
           <div className="text-sm">
-            <div className="font-bold uppercase tracking-wide">Cảnh báo Dị ứng Hoạt chất (BR08)!</div>
+            <div className="font-bold uppercase tracking-wide">Cảnh báo Dị ứng Hoạt chất!</div>
             {allergyAlerts.map((a, i) => (
               <div key={i} className="text-rose-100 mt-0.5">
                 • {typeof a === 'string' ? a : `Thuốc ${a.ten_thuoc || a.thuoc} (hoạt chất ${a.hoat_chat}) xung đột với tiền sử dị ứng "${a.ghi_chu_di_ung || a.di_ung}" của khách hàng ${customer?.ho_ten}!`}
@@ -226,7 +226,7 @@ export default function PosPage({ user, onNotify }) {
           <div className="card p-4">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
               <div className="text-xs font-bold uppercase tracking-wide text-slate-500 flex items-center gap-1.5">
-                <UserCheck className="w-4 h-4 text-emerald-600" /> Khách hàng & Tiền sử dị ứng (UC104)
+                <UserCheck className="w-4 h-4 text-emerald-600" /> Khách hàng & Tiền sử dị ứng
               </div>
               <div className="flex items-center gap-2">
                 <input
@@ -320,7 +320,7 @@ export default function PosPage({ user, onNotify }) {
             {hasRx && (
               <div className="mt-4 p-3.5 rounded-lg bg-amber-50 border border-amber-200">
                 <div className="text-xs font-bold text-amber-900 flex items-center gap-1.5 mb-2">
-                  <FileText className="w-4 h-4" /> Thông tin Đơn thuốc Bác sĩ — Bắt buộc cho thuốc Rx (UC101 / BR07)
+                  <FileText className="w-4 h-4" /> Thông tin Đơn thuốc Bác sĩ (Bắt buộc cho thuốc kê đơn Rx)
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   <input className="input py-1.5 text-xs" placeholder="Mã đơn thuốc *" value={rxForm.ma_don_thuoc} onChange={e => setRxForm({ ...rxForm, ma_don_thuoc: e.target.value })} />

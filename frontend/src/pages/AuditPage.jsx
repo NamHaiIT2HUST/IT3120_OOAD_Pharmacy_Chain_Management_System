@@ -53,8 +53,8 @@ export default function AuditPage({ onNotify }) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-xl font-bold text-slate-900">Kiểm kê kho theo Lô & Đối soát Chênh lệch (UC302 / UI302)</h1>
-          <p className="text-xs text-slate-500">Tự động tính chênh lệch (Thực tế − Hệ thống). Dòng có chênh lệch bắt buộc nhập lý do (BR16).</p>
+          <h1 className="text-xl font-bold text-slate-900">Kiểm kê kho theo Lô & Đối soát Chênh lệch</h1>
+          <p className="text-xs text-slate-500">Tự động tính chênh lệch (Thực tế − Hệ thống). Dòng có chênh lệch bắt buộc nhập lý do giải trình.</p>
         </div>
         <select className="input w-48 text-xs" value={khoId} onChange={e => setKhoId(Number(e.target.value))}>
           <option value={1}>Kho Tổng Hà Nội</option>
@@ -108,7 +108,7 @@ export default function AuditPage({ onNotify }) {
                     <td className="p-2.5">
                       <input
                         className={`input py-1 text-xs ${diff !== 0 && !reasons[b.lo_id] ? 'border-rose-400 bg-rose-50/40' : ''}`}
-                        placeholder={diff !== 0 ? 'Bắt buộc nhập lý do (BR16)...' : 'Không chênh lệch'}
+                        placeholder={diff !== 0 ? 'Bắt buộc nhập lý do chênh lệch...' : 'Không chênh lệch'}
                         value={reasons[b.lo_id] || ''}
                         onChange={e => setReasons({ ...reasons, [b.lo_id]: e.target.value })}
                       />

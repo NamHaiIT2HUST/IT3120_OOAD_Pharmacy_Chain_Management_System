@@ -81,8 +81,8 @@ export default function ProcurementPage({ user, onNotify }) {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-xl font-bold text-slate-900">Mua hàng, Duyệt PO & Tiếp nhận Kiểm nghiệm Lô (UC201–UC204)</h1>
-        <p className="text-xs text-slate-500">Chỉ nhập kho từ PO đã duyệt (BR14). Lô kiểm nghiệm Không đạt tự động chuyển trạng thái Cách ly (BR15).</p>
+        <h1 className="text-xl font-bold text-slate-900">Mua hàng, Duyệt PO & Tiếp nhận Kiểm nghiệm Lô</h1>
+        <p className="text-xs text-slate-500">Chỉ nhập kho từ đơn đặt hàng đã duyệt. Lô kiểm nghiệm Không đạt tự động chuyển khu Cách ly.</p>
       </div>
 
       <div className="grid grid-cols-12 gap-4">
@@ -90,7 +90,7 @@ export default function ProcurementPage({ user, onNotify }) {
         <div className="col-span-12 lg:col-span-6 card p-4">
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <ClipboardList className="w-4 h-4 text-emerald-600" /> Danh sách Đơn đặt hàng (PO — UC202/UC203)
+              <ClipboardList className="w-4 h-4 text-emerald-600" /> Danh sách Đơn đặt hàng (PO)
             </h2>
           </div>
           <div className="space-y-2.5">
@@ -143,7 +143,7 @@ export default function ProcurementPage({ user, onNotify }) {
         {/* Right: Goods Receipt & QC Inspection Form (UI204) */}
         <div className="col-span-12 lg:col-span-6 card p-4">
           <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2 mb-3">
-            <PackageCheck className="w-4 h-4 text-emerald-600" /> Tiếp nhận & Kiểm nghiệm Lô nhập (UC204 / UI204)
+            <PackageCheck className="w-4 h-4 text-emerald-600" /> Tiếp nhận & Kiểm nghiệm Lô nhập
           </h2>
           <form onSubmit={submitReceipt} className="space-y-3">
             <div className="grid grid-cols-2 gap-3">
@@ -201,7 +201,7 @@ export default function ProcurementPage({ user, onNotify }) {
                 <label className="block text-xs font-semibold text-slate-600 mb-1">Kết quả Kiểm nghiệm GPP *</label>
                 <select className="input text-xs font-semibold" value={form.ket_qua_kiem_nghiem} onChange={e => setForm({ ...form, ket_qua_kiem_nghiem: e.target.value })}>
                   <option value="DAT">ĐẠT — Nhập kho khả dụng</option>
-                  <option value="KHONG_DAT">KHÔNG ĐẠT — Chuyển Cách ly (BR15)</option>
+                  <option value="KHONG_DAT">KHÔNG ĐẠT — Chuyển khu Cách ly</option>
                 </select>
               </div>
             </div>
