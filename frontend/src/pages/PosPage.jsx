@@ -340,6 +340,24 @@ export default function PosPage({ user, onNotify }) {
               </div>
             )}
 
+            {allergyAlerts.length > 0 && (
+              <div className="mt-4 p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-900">
+                <div className="font-bold text-rose-700 flex items-center gap-1.5">
+                  <ShieldAlert className="w-4 h-4 shrink-0" />
+                  Cảnh báo dị ứng hoạt chất ({customer?.ho_ten})
+                </div>
+                <label className="mt-2 inline-flex items-center gap-2 font-semibold text-rose-800 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={confirmAllergy}
+                    onChange={e => setConfirmAllergy(e.target.checked)}
+                    className="rounded accent-rose-600"
+                  />
+                  Dược sĩ đã tư vấn và xác nhận vẫn xuất thuốc
+                </label>
+              </div>
+            )}
+
             <div className="mt-4 pt-4 border-t border-slate-200 flex flex-wrap items-end justify-between gap-4">
               <div className="flex flex-wrap items-center gap-3">
                 <div>
