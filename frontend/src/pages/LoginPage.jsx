@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
-import { ShieldCheck, Lock, User, Pill, ArrowRight, CheckCircle2 } from 'lucide-react'
+import { ShieldCheck, Lock, User, ArrowRight, CheckCircle2 } from 'lucide-react'
+import BrandLogo from '../components/BrandLogo'
 import { api, setToken } from '../api'
 
 export default function LoginPage({ onLogin }) {
@@ -31,8 +32,8 @@ export default function LoginPage({ onLogin }) {
       <div className="w-full max-w-3xl grid grid-cols-1 md:grid-cols-5 bg-white rounded-2xl shadow-2xl overflow-hidden">
         <div className="md:col-span-2 bg-emerald-700 text-white p-8 flex flex-col justify-between">
           <div>
-            <div className="inline-flex items-center gap-2 bg-white/15 px-3 py-1.5 rounded-full text-xs font-semibold mb-6">
-              <Pill className="w-4 h-4" /> PCMS v2.0 • GPP
+            <div className="mb-6">
+              <BrandLogo />
             </div>
             <h1 className="text-2xl font-bold leading-snug">
               Hệ thống Quản lý Chuỗi Nhà thuốc

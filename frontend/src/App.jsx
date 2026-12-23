@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import {
-  Pill, ShoppingCart, PackageCheck, Boxes, ClipboardCheck,
+  ShoppingCart, PackageCheck, Boxes, ClipboardCheck,
   ArrowLeftRight, Truck, BarChart3, Shield, LogOut, CheckCircle2, AlertCircle
 } from 'lucide-react'
+import BrandLogo, { BrandMark } from './components/BrandLogo'
 import { api, getToken, setToken } from './api'
 import LoginPage from './pages/LoginPage'
 import PosPage from './pages/PosPage'
@@ -109,9 +110,7 @@ export default function App() {
   if (checking) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-slate-50 text-slate-500">
-        <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-md animate-pulse">
-          <Pill className="w-5 h-5" />
-        </div>
+        <BrandMark className="w-11 h-11 animate-pulse" />
         <div className="text-sm font-medium">Đang khởi động PCMS...</div>
       </div>
     )
@@ -128,14 +127,8 @@ export default function App() {
     <div className="min-h-screen flex bg-slate-100/80">
       {/* Sidebar */}
       <aside className="w-56 bg-slate-900 text-slate-200 flex flex-col shrink-0 border-r border-slate-800">
-        <div className="h-14 px-4 border-b border-slate-800 flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-sm">
-            <Pill className="w-4 h-4" />
-          </div>
-          <div>
-            <div className="font-bold text-sm text-white leading-tight">PCMS</div>
-            <div className="text-[10px] text-emerald-400 font-medium">Quản lý Nhà thuốc</div>
-          </div>
+        <div className="h-14 px-3.5 border-b border-slate-800/90 flex items-center">
+          <BrandLogo compact />
         </div>
 
         <nav className="flex-1 px-2.5 py-3 space-y-4 overflow-y-auto">
