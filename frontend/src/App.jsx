@@ -1,8 +1,7 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import {
   Pill, ShoppingCart, PackageCheck, Boxes, ClipboardCheck,
-  ArrowLeftRight, Truck, BarChart3, Shield, LogOut, CheckCircle2,
-  AlertCircle, ShieldCheck, ExternalLink
+  ArrowLeftRight, Truck, BarChart3, Shield, LogOut, CheckCircle2, AlertCircle
 } from 'lucide-react'
 import { api, getToken, setToken } from './api'
 import LoginPage from './pages/LoginPage'
@@ -17,37 +16,52 @@ import AdminRbacPage from './pages/AdminRbacPage'
 
 const NAV_GROUPS = [
   {
-    group: 'Bán hàng & Quầy thuốc',
+    group: 'Bán hàng',
     items: [
-      { id: 'pos', label: 'Bán hàng POS', sub: 'FEFO • Đơn Rx • Dị ứng', icon: ShoppingCart },
+      { id: 'pos', label: 'Bán hàng POS', icon: ShoppingCart, perms: ['POS_SELL'] },
     ],
   },
   {
-    group: 'Mua hàng & Nhập lô',
+    group: 'Mua hàng',
     items: [
-      { id: 'procurement', label: 'Đơn mua PO & QC', sub: 'Duyệt PO • Kiểm nghiệm lô', icon: PackageCheck },
+      { id: 'procurement', label: 'Đơn mua & Nhập lô', icon: PackageCheck, perms: ['PO_CREATE', 'PO_APPROVE', 'RECEIPT_CREATE'] },
     ],
   },
   {
-    group: 'Kho dược & Điều chuyển',
+    group: 'Kho dược',
     items: [
-      { id: 'batches', label: 'Tồn kho theo Lô', sub: 'Thực tế • Giữ chỗ • HSD', icon: Boxes },
-      { id: 'audit', label: 'Kiểm kê kho', sub: 'Đối soát & duyệt lệch', icon: ClipboardCheck },
-      { id: 'transfer-create', label: 'Lập Điều chuyển', sub: 'Giữ chỗ kho nguồn', icon: ArrowLeftRight },
-      { id: 'transfer-manage', label: 'Duyệt ĐC & Tiêu hủy', sub: 'Xuất–nhận 2 đầu • Hủy lô', icon: Truck },
+      { id: 'batches', label: 'Tồn kho theo Lô', icon: Boxes, perms: ['INVENTORY_VIEW'] },
+      { id: 'audit', label: 'Kiểm kê kho', icon: ClipboardCheck, perms: ['AUDIT_CREATE', 'AUDIT_APPROVE'] },
+      { id: 'transfer-create', label: 'Lập Điều chuyển', icon: ArrowLeftRight, perms: ['TRANSFER_CREATE'] },
+      { id: 'transfer-manage', label: 'Duyệt ĐC & Tiêu hủy', icon: Truck, perms: ['TRANSFER_APPROVE', 'DISPOSAL_MANAGE'] },
     ],
   },
   {
-    group: 'Quản trị & Báo cáo',
+    group: 'Quản trị',
     items: [
-      { id: 'reports', label: 'Báo cáo & HSD', sub: 'Lãi gộp COGS • Audit Log', icon: BarChart3 },
-      { id: 'rbac', label: 'Tài khoản & RBAC', sub: 'Nhân viên • Phân quyền', icon: Shield },
+      { id: 'reports', label: 'Báo cáo & HSD', icon: BarChart3, perms: ['REPORT_VIEW'] },
+      { id: 'rbac', label: 'Tài khoản & RBAC', icon: Shield, perms: ['ADMIN_RBAC'] },
     ],
   },
 ]
 
-const ALL_NAV = NAV_GROUPS.flatMap(g => g.items)
-const API_DOCS_URL = `${import.meta.env.VITE_API_BASE || 'http://localhost:8000'}/docs`
+const ROLE_LABELS = {
+  ADMIN: 'Quản trị viên',
+  QUAN_LY: 'Quản lý chi nhánh',
+  DUOC_SI: 'Dược sĩ',
+  NHAN_VIEN_KHO: 'Nhân viên kho',
+  MUA_HANG: 'NV Mua hàng',
+}
+
+function getAllowedGroups(user) {
+  if (!user) return []
+  const isAdmin = (user.roles || []).includes('ADMIN')
+  const userPerms = new Set(user.permissions || [])
+  return NAV_GROUPS.map(g => ({
+    ...g,
+    items: g.items.filter(it => isAdmin || it.perms.some(p => userPerms.has(p))),
+  })).filter(g => g.items.length > 0)
+}
 
 export default function App() {
   const [user, setUser] = useState(null)
@@ -57,8 +71,11 @@ export default function App() {
 
   function notify(msg, type = 'ok') {
     setToast({ msg, type })
-    setTimeout(() => setToast(null), 4500)
+    setTimeout(() => setToast(null), 4000)
   }
+
+  const allowedGroups = useMemo(() => getAllowedGroups(user), [user])
+  const allowedItems = useMemo(() => allowedGroups.flatMap(g => g.items), [allowedGroups])
 
   useEffect(() => {
     async function boot() {
@@ -66,6 +83,8 @@ export default function App() {
       try {
         const me = await api('/api/v1/auth/me')
         setUser(me)
+        const first = getAllowedGroups(me).flatMap(g => g.items)[0]
+        if (first) setPage(first.id)
       } catch {
         setToken('')
       } finally {
@@ -74,6 +93,12 @@ export default function App() {
     }
     boot()
   }, [])
+
+  function handleLogin(u) {
+    setUser(u)
+    const first = getAllowedGroups(u).flatMap(g => g.items)[0]
+    setPage(first ? first.id : 'pos')
+  }
 
   async function logout() {
     try { await api('/api/v1/auth/logout', { method: 'POST' }) } catch {}
@@ -93,32 +118,33 @@ export default function App() {
   }
 
   if (!user) {
-    return <LoginPage onLogin={u => { setUser(u); setPage('pos') }} />
+    return <LoginPage onLogin={handleLogin} />
   }
 
-  const currentNav = ALL_NAV.find(i => i.id === page) || ALL_NAV[0]
+  const currentNav = allowedItems.find(i => i.id === page) || allowedItems[0]
+  const roleLabel = (user.roles || []).map(r => ROLE_LABELS[r] || r).join(', ')
 
   return (
-    <div className="min-h-screen flex bg-slate-100/90">
+    <div className="min-h-screen flex bg-slate-100/80">
       {/* Sidebar */}
-      <aside className="w-64 bg-slate-900 text-slate-200 flex flex-col shrink-0 border-r border-slate-800">
-        <div className="px-4 py-4 border-b border-slate-800 flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-sm">
-            <Pill className="w-5 h-5" />
+      <aside className="w-56 bg-slate-900 text-slate-200 flex flex-col shrink-0 border-r border-slate-800">
+        <div className="h-14 px-4 border-b border-slate-800 flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-sm">
+            <Pill className="w-4 h-4" />
           </div>
           <div>
-            <div className="font-bold text-white tracking-tight leading-tight">PCMS v2.0</div>
-            <div className="text-[11px] text-emerald-400 font-medium">Chuỗi Nhà thuốc GPP</div>
+            <div className="font-bold text-sm text-white leading-tight">PCMS</div>
+            <div className="text-[10px] text-emerald-400 font-medium">Quản lý Nhà thuốc</div>
           </div>
         </div>
 
-        <nav className="flex-1 px-3 py-3 space-y-4 overflow-y-auto">
-          {NAV_GROUPS.map(section => (
+        <nav className="flex-1 px-2.5 py-3 space-y-4 overflow-y-auto">
+          {allowedGroups.map(section => (
             <div key={section.group}>
-              <div className="px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+              <div className="px-2.5 mb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
                 {section.group}
               </div>
-              <div className="space-y-1">
+              <div className="space-y-0.5">
                 {section.items.map(item => {
                   const Icon = item.icon
                   const active = page === item.id
@@ -126,17 +152,14 @@ export default function App() {
                     <button
                       key={item.id}
                       onClick={() => setPage(item.id)}
-                      className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left transition-all ${
+                      className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left text-xs font-medium transition ${
                         active
-                          ? 'bg-emerald-600 text-white shadow-sm ring-1 ring-emerald-500/40'
-                          : 'text-slate-300 hover:bg-slate-800/90 hover:text-white'
+                          ? 'bg-emerald-600 text-white shadow-sm'
+                          : 'text-slate-300 hover:bg-slate-800 hover:text-white'
                       }`}
                     >
                       <Icon className="w-4 h-4 shrink-0" />
-                      <div className="min-w-0">
-                        <div className="text-xs font-semibold truncate">{item.label}</div>
-                        <div className={`text-[10px] truncate ${active ? 'text-emerald-100' : 'text-slate-500'}`}>{item.sub}</div>
-                      </div>
+                      <span className="truncate">{item.label}</span>
                     </button>
                   )
                 })}
@@ -145,51 +168,34 @@ export default function App() {
           ))}
         </nav>
 
-        <div className="p-3 border-t border-slate-800 bg-slate-950/50">
+        <div className="p-3 border-t border-slate-800 bg-slate-950/40">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 flex items-center justify-center text-xs font-bold shrink-0">
+            <div className="w-7 h-7 rounded-full bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 flex items-center justify-center text-xs font-bold shrink-0">
               {(user.ho_ten || 'U').trim().split(' ').slice(-1)[0][0]}
             </div>
             <div className="min-w-0">
-              <div className="text-xs font-bold text-white truncate">{user.ho_ten}</div>
-              <div className="text-[11px] text-emerald-400 truncate">
-                {(user.roles || []).join(', ')} • @{user.ten_dang_nhap}
-              </div>
+              <div className="text-xs font-semibold text-white truncate">{user.ho_ten}</div>
+              <div className="text-[10px] text-slate-400 truncate">{roleLabel}</div>
             </div>
           </div>
           <button
             onClick={logout}
-            className="mt-3 w-full flex items-center justify-center gap-1.5 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-200 py-1.5 text-xs font-medium transition"
+            className="mt-2.5 w-full flex items-center justify-center gap-1.5 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-200 py-1.5 text-xs font-medium transition"
           >
-            <LogOut className="w-3.5 h-3.5" /> Đăng xuất phiên
+            <LogOut className="w-3.5 h-3.5" /> Đăng xuất
           </button>
         </div>
       </aside>
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
-        {/* Top Bar */}
-        <header className="h-14 bg-white border-b border-slate-200/90 px-6 flex items-center justify-between shrink-0">
-          <div className="min-w-0">
-            <h1 className="text-sm font-bold text-slate-900 truncate">{currentNav.label}</h1>
-            <p className="text-[11px] text-slate-500 truncate">{currentNav.sub}</p>
-          </div>
-          <div className="flex items-center gap-2.5">
-            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-semibold text-emerald-700">
-              <ShieldCheck className="w-3.5 h-3.5" /> GPP • FEFO • Single-Session
-            </span>
-            <a
-              href={API_DOCS_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600 transition"
-            >
-              Swagger API <ExternalLink className="w-3 h-3" />
-            </a>
-          </div>
+        <header className="h-14 bg-white border-b border-slate-200/80 px-6 flex items-center justify-between shrink-0">
+          <h1 className="text-base font-bold text-slate-900 truncate">{currentNav?.label}</h1>
+          <span className="inline-flex items-center rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-semibold text-emerald-700">
+            {roleLabel}
+          </span>
         </header>
 
-        {/* Floating Toast */}
         {toast && (
           <div className={`fixed top-16 right-6 z-50 max-w-md rounded-xl px-4 py-3 text-xs font-semibold flex items-center gap-2 shadow-lg border ${
             toast.type === 'error'
@@ -201,7 +207,7 @@ export default function App() {
           </div>
         )}
 
-        <main className="flex-1 p-6 overflow-y-auto">
+        <main className="flex-1 p-5 overflow-y-auto">
           {page === 'pos' && <PosPage user={user} onNotify={notify} />}
           {page === 'procurement' && <ProcurementPage user={user} onNotify={notify} />}
           {page === 'batches' && <InventoryBatchesPage onNotify={notify} />}

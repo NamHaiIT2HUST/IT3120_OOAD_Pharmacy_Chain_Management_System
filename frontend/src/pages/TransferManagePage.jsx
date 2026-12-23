@@ -76,11 +76,7 @@ export default function TransferManagePage({ onNotify }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-xl font-bold text-slate-900">Duyệt, Xác nhận Điều chuyển 2 đầu & Tiêu hủy</h1>
-          <p className="text-xs text-slate-500">Quy trình 4 bước: Chờ duyệt → Đã duyệt → Xuất kho nguồn → Nhận kho đích (kèm đối soát nếu lệch).</p>
-        </div>
+      <div className="flex items-center justify-between">
         <div className="flex items-center gap-1 bg-slate-200/70 p-1 rounded-lg">
           <button onClick={() => setTab('transfers')} className={`px-3 py-1.5 rounded-md text-xs font-semibold ${tab === 'transfers' ? 'bg-white text-emerald-700 shadow-sm' : 'text-slate-600'}`}>
             Điều chuyển 2 đầu ({transfers.length})

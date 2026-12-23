@@ -23,11 +23,6 @@ export default function InventoryBatchesPage({ onNotify }) {
 
   return (
     <div className="space-y-4">
-      <div>
-        <h1 className="text-xl font-bold text-slate-900">Tra cứu Tồn kho theo Lô & Hạn sử dụng</h1>
-        <p className="text-xs text-slate-500">Theo dõi chi tiết Thực tế, Giữ chỗ (Reserve điều chuyển) và Tồn khả dụng theo từng lô trên toàn chuỗi.</p>
-      </div>
-
       <div className="card p-4">
         <div className="flex flex-wrap items-center gap-3 mb-4">
           <div className="relative flex-1 min-w-[220px]">

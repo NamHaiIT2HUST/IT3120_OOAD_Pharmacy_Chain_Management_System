@@ -51,12 +51,8 @@ export default function AuditPage({ onNotify }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-xl font-bold text-slate-900">Kiểm kê kho theo Lô & Đối soát Chênh lệch</h1>
-          <p className="text-xs text-slate-500">Tự động tính chênh lệch (Thực tế − Hệ thống). Dòng có chênh lệch bắt buộc nhập lý do giải trình.</p>
-        </div>
-        <select className="input w-48 text-xs" value={khoId} onChange={e => setKhoId(Number(e.target.value))}>
+      <div className="flex items-center justify-end">
+        <select className="input w-52 text-xs" value={khoId} onChange={e => setKhoId(Number(e.target.value))}>
           <option value={1}>Kho Tổng Hà Nội</option>
           <option value={2}>Kho CN Cầu Giấy</option>
           <option value={3}>Kho CN Hai Bà Trưng</option>

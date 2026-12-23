@@ -56,11 +56,6 @@ export default function TransferCreatePage({ onNotify, onCreated }) {
 
   return (
     <div className="space-y-4">
-      <div>
-        <h1 className="text-xl font-bold text-slate-900">Lập phiếu Điều chuyển nội bộ</h1>
-        <p className="text-xs text-slate-500">Ngay khi gửi duyệt, hệ thống tự động giữ chỗ tồn kho nguồn để tránh xung đột bán hàng.</p>
-      </div>
-
       <div className="grid grid-cols-12 gap-4">
         <div className="col-span-12 lg:col-span-5 card p-4 space-y-3">
           <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">

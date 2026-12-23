@@ -80,11 +80,6 @@ export default function ProcurementPage({ user, onNotify }) {
 
   return (
     <div className="space-y-4">
-      <div>
-        <h1 className="text-xl font-bold text-slate-900">Mua hàng, Duyệt PO & Tiếp nhận Kiểm nghiệm Lô</h1>
-        <p className="text-xs text-slate-500">Chỉ nhập kho từ đơn đặt hàng đã duyệt. Lô kiểm nghiệm Không đạt tự động chuyển khu Cách ly.</p>
-      </div>
-
       <div className="grid grid-cols-12 gap-4">
         {/* Left: PO List */}
         <div className="col-span-12 lg:col-span-6 card p-4">

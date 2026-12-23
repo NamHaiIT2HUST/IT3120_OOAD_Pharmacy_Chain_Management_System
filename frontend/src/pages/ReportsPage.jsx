@@ -29,11 +29,6 @@ export default function ReportsPage({ onNotify }) {
 
   return (
     <div className="space-y-4">
-      <div>
-        <h1 className="text-xl font-bold text-slate-900">Báo cáo Doanh thu, Lãi gộp, Cảnh báo HSD & Nhật ký Hệ thống</h1>
-        <p className="text-xs text-slate-500">Tổng hợp doanh thu, giá vốn theo lô FEFO, biên lợi nhuận gộp toàn chuỗi và cảnh báo lô cận hạn 30/60/90 ngày.</p>
-      </div>
-
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="card p-4">
           <div className="text-xs font-semibold text-slate-500 flex items-center justify-between">

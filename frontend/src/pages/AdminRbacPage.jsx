@@ -63,11 +63,6 @@ export default function AdminRbacPage({ onNotify }) {
 
   return (
     <div className="space-y-4">
-      <div>
-        <h1 className="text-xl font-bold text-slate-900">Quản trị Tài khoản & Phân quyền RBAC</h1>
-        <p className="text-xs text-slate-500">Quản lý tài khoản nhân viên toàn chuỗi, bảo vệ quản trị viên cuối cùng và cấu hình ma trận Quyền × Vai trò.</p>
-      </div>
-
       <div className="grid grid-cols-12 gap-4">
         {/* Left: Users Table */}
         <div className="col-span-12 lg:col-span-6 card p-4">

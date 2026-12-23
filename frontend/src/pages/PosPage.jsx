@@ -156,20 +156,14 @@ export default function PosPage({ user, onNotify }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-bold text-slate-900">Bán hàng tại quầy — POS FEFO & Kê đơn Rx</h1>
-          <p className="text-xs text-slate-500">Tự động chọn lô hạn dùng gần nhất (FEFO), chặn lô hết hạn/cách ly và cảnh báo dị ứng hoạt chất.</p>
-        </div>
-        <div className="flex items-center gap-2">
-          {shift ? (
-            <div className="inline-flex items-center gap-2 rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs font-semibold text-emerald-800">
-              <Clock className="w-4 h-4" /> Ca #{shift.id} đang mở • Tiền đầu ca: {fmtVND(shift.tien_dau_ca)}
-            </div>
-          ) : (
-            <button onClick={openShift} className="btn-primary text-xs">Mở ca bán hàng</button>
-          )}
-        </div>
+      <div className="flex items-center justify-end">
+        {shift ? (
+          <div className="inline-flex items-center gap-2 rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs font-semibold text-emerald-800">
+            <Clock className="w-4 h-4" /> Ca #{shift.id} đang mở • Đầu ca: {fmtVND(shift.tien_dau_ca)}
+          </div>
+        ) : (
+          <button onClick={openShift} className="btn-primary text-xs">Mở ca bán hàng</button>
+        )}
       </div>
 
       {allergyAlerts.length > 0 && (
@@ -201,23 +195,22 @@ export default function PosPage({ user, onNotify }) {
               onChange={e => setQ(e.target.value)}
             />
           </div>
-          <div className="space-y-2 max-h-[540px] overflow-y-auto pr-1">
+          <div className="space-y-2 max-h-[560px] overflow-y-auto pr-1">
             {drugs.map(d => {
-              const basePrice = d.don_vis?.[0]?.gia_ban || 0
-              const baseUnit = d.don_vis?.[0]?.ten_don_vi || d.don_vi_co_so
+              const baseObj = d.don_vis?.find(u => u.he_so_quy_doi === 1) || d.don_vis?.[0]
+              const basePrice = baseObj?.gia_ban || 0
+              const baseUnit = baseObj?.ten_don_vi || d.don_vi_co_so
               return (
-                <div key={d.id} className="p-3 rounded-lg border border-slate-200 hover:border-emerald-400 transition flex items-center justify-between gap-3">
+                <div key={d.id} className="p-2.5 rounded-lg border border-slate-200 hover:border-emerald-400 transition flex items-center justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <span className="font-semibold text-sm text-slate-900 truncate">{d.ten}</span>
-                      {d.la_thuoc_ke_don ? <span className="badge-danger">Rx Kê đơn</span> : <span className="badge-info">OTC</span>}
+                      {d.la_thuoc_ke_don ? <span className="badge-danger">Rx</span> : <span className="badge-info">OTC</span>}
                     </div>
-                    <div className="text-xs text-slate-500 mt-0.5">
-                      Hoạt chất: <span className="font-medium text-slate-700">{d.hoat_chat}</span> • FEFO: <span className="font-mono">{d.fefo_so_lo || 'Hết lô'}</span>
-                    </div>
-                    <div className="text-xs text-slate-600 mt-1 flex items-center gap-3">
-                      <span>Giá: <strong className="text-emerald-700">{fmtVND(basePrice)}/{baseUnit}</strong></span>
-                      <span>Khả dụng: <strong className={d.ton_kha_dung_co_so > 0 ? 'text-slate-900' : 'text-rose-600'}>{d.ton_kha_dung_co_so} {d.don_vi_co_so}</strong></span>
+                    <div className="text-xs text-slate-500 mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5">
+                      <span><strong className="text-emerald-700">{fmtVND(basePrice)}/{baseUnit}</strong></span>
+                      <span>Tồn: <strong className={d.ton_kha_dung_co_so > 0 ? 'text-slate-800' : 'text-rose-600'}>{d.ton_kha_dung_co_so} {d.don_vi_co_so}</strong></span>
+                      <span className="font-mono text-[11px] text-slate-400">{d.fefo_so_lo || 'Hết lô'}</span>
                     </div>
                   </div>
                   <button
